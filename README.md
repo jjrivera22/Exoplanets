@@ -25,6 +25,7 @@ The four features selected for clustering are:
 - `DataPrep_EDA.ipynb` — Data cleaning, exploratory data analysis, feature selection, and preprocessing.
 - `Modeling.ipynb` — Preliminary K-means clustering, model evaluation, PCA visualization, and cluster profiling.
 - `PS_2026.11.30_07.09.06.csv` — Original exoplanet dataset.
+- `exoplanets_sample.csv` — A reproducible random sample of 500 records from the original dataset, provided for submission purposes.
 
 ## Methods
 
