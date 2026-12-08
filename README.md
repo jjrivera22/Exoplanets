@@ -2,76 +2,90 @@
 
 ## Project Overview
 
-This project explores the use of unsupervised machine learning to identify meaningful groups of exoplanets based on their physical and orbital characteristics. Our goal is to investigate whether clustering algorithms can reveal distinct planetary populations without predefined classifications.
+This project investigates whether unsupervised machine learning can identify meaningful populations of exoplanets based on their physical, orbital, and stellar characteristics.
 
-## Dataset
+The project compares K-means and hierarchical clustering, evaluates different hyperparameters, and investigates the robustness of the resulting clusters.
 
-The dataset was obtained from the NASA Exoplanet Archive's Planetary Systems table on November 30, 2026.
+## Data Source
 
-- Source: https://exoplanetarchive.ipac.caltech.edu/
-- Original dataset: 40,428 records and 92 columns
-- Unique exoplanets: 6,473
-- Cleaned dataset: 1,467 exoplanets
+The dataset was obtained from the NASA Exoplanet Archive on November 30, 2026.
 
-The four features selected for clustering are:
+https://exoplanetarchive.ipac.caltech.edu/
 
-- Planetary radius (`pl_rade`)
-- Planetary mass (`pl_bmasse`)
-- Orbital period (`pl_orbper`)
-- Host star effective temperature (`st_teff`)
+The original dataset contains 40,428 records and 92 variables, representing 6,473 unique exoplanets.
 
-## Project Files
+The selected features were:
 
-- `DataPrep_EDA.ipynb` — Data cleaning, exploratory data analysis, feature selection, and preprocessing.
-- `Modeling.ipynb` — Preliminary K-means clustering, model evaluation, PCA visualization, and cluster profiling.
-- `PS_2026.11.30_07.09.06.csv` — Original exoplanet dataset.
-- `exoplanets_sample.csv` — A reproducible random sample of 500 records from the original dataset, provided for submission purposes.
+- Planetary radius
+- Planetary mass
+- Orbital period
+- Host star effective temperature
 
-## Methods
+## Methodology
 
-1. Select one default record per exoplanet.
-2. Remove observations with missing feature values.
-3. Apply logarithmic transformations to reduce skewness.
-4. Standardize the transformed features.
-5. Apply K-means clustering using different values of K.
-6. Evaluate clustering results using inertia and silhouette scores.
-7. Visualize clusters using PCA.
-8. Examine cluster characteristics using median feature values and a heatmap.
+- Removed duplicate planetary records using the default flag.
+- Investigated missing values and discovery method bias.
+- Applied logarithmic transformation and standardization.
+- Evaluated K-means with K ranging from 2 to 10.
+- Evaluated hierarchical clustering using Ward, average, and complete linkage.
+- Compared models with and without planetary mass.
+- Evaluated 108 clustering configurations.
+- Tested robustness through random initialization, subsampling, and outlier removal.
+- Used PCA and cluster profiles to visualize and interpret results.
 
-## Preliminary Results
+## Final Model
 
-K-means clustering was evaluated using K values ranging from 2 to 10. The K = 2 model achieved the highest silhouette score of 0.4315, while the K = 4 model achieved a comparable score of 0.4225.
+The selected model is K-means with K = 4, using planetary radius, orbital period, and host star temperature on 1,467 exoplanets.
 
-K = 4 was selected as the preferred preliminary model because it revealed more detailed distinctions between planetary populations:
+| Evaluation Metric | Result |
+|---|---:|
+| Silhouette Score | 0.4349 |
+| Davies-Bouldin Index | 0.9441 |
+| Agreement with Ward Linkage (ARI) | 0.7885 |
+| Mean Random Seed Stability (ARI) | 0.9997 |
+| Mean Subsampling Stability (ARI) | 0.9777 |
+| Outlier Removal Stability (ARI) | 0.9327 |
 
-- Longer-period giant planets.
-- Smaller planets around relatively warmer stars.
-- Large, short-period planets with characteristics consistent with hot Jupiters.
-- Smaller planets around cooler stars.
+## Key Findings
 
-The first two principal components explained approximately 78.95% of the variance in the preprocessed dataset.
+The selected model identified four planetary populations:
 
-These results are preliminary and do not represent definitive astronomical classifications.
+1. Smaller planets orbiting cooler stars.
+2. Larger planets with longer orbital periods.
+3. Large, short-period planets resembling hot Jupiter candidates.
+4. Smaller planets orbiting relatively warmer stars.
+
+Planetary radius and mass exhibited a strong positive correlation of 0.87 after logarithmic transformation.
+
+Removing planetary mass preserved much of the original four-cluster structure, achieving an ARI of 0.8104 between the models with and without mass.
+
+Removing mass also increased the number of available complete observations from 1,467 to 4,682. However, the expanded dataset exhibited weaker cluster separation and greater sensitivity to subsampling.
+
+Average and complete hierarchical linkage achieved high silhouette scores but produced extremely imbalanced clusters, demonstrating the limitations of relying on a single evaluation metric.
 
 ## Limitations
 
-- Significant data loss because of missing feature values.
-- Selection bias toward planets discovered through the transit method.
-- Potential influence of extreme observations.
-- Overlap between some clusters.
+- Missing astronomical measurements.
+- Discovery method bias toward transit-discovered planets.
+- Overlapping cluster boundaries.
+- Limited generalizability to the broader exoplanet population.
+- Statistical clusters do not necessarily represent established astronomical classifications.
 
-## Future Work
+## Repository Contents
 
-- Compare K-means with hierarchical clustering.
-- Evaluate cluster stability.
-- Investigate the influence of extreme values.
-- Further examine the astronomical significance of the identified populations.
-- Complete the final report and presentation.
+| File | Description |
+|---|---|
+| DataPrep_EDA.ipynb | Initial data preparation and exploratory analysis |
+| Modeling.ipynb | Preliminary clustering experiments |
+| Final_Report.ipynb | Complete final analysis, results, and conclusions |
+| PS_2026.11.30_07.09.06.csv | Original NASA dataset |
+| exoplanets_sample.csv | Small sample of the original data |
+| README.md | Project documentation |
 
-## Technologies and Libraries
+## Technologies Used
 
 - Python
-- JupyterLab
+- Jupyter Notebook
 - Pandas
 - NumPy
 - Matplotlib
@@ -80,10 +94,12 @@ These results are preliminary and do not represent definitive astronomical class
 
 ## Running the Project
 
-Install the required Python libraries:
+Install the required dependencies:
 
-`pip install pandas numpy matplotlib seaborn scikit-learn jupyterlab`
+    pip install pandas numpy matplotlib seaborn scikit-learn jupyter
 
-Ensure that the original dataset is located in the same directory as the notebooks.
+Open Final_Report.ipynb in Jupyter Notebook or JupyterLab.
 
-Open JupyterLab and run `DataPrep_EDA.ipynb` and `Modeling.ipynb`. Both notebooks can be executed independently.
+Ensure the original CSV dataset is located in the same directory as the notebook, then run all cells from top to bottom.
+
+The final report is standalone and does not require running the previous notebooks.
